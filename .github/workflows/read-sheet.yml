@@ -1,72 +1,26 @@
-# trigger-test 2026-12-12b
-name: Read Sheet (read-only test)
+# trigger-test 2026-12-12c
+name: Read Google Sheet
+
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/read-sheet.yml'
-permissions:
-  contents: read
+
 jobs:
-  read:
+  read-sheet:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install deps
-        run: pip install google-auth requests
-      - name: Read sheet
+      - name: Install dependencies
+        run: pip install google-auth google-auth-httplib2 google-api-python-client
+      - name: Run sheet reader
         env:
           GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
-          SHEET_ID: 1VST_969TvgGP8xTETIsmcvdIy7ZzEH56Ivvg2hCcv8s
-        run: |
-          python - <<'PYEOF'
-          import json, os, sys
-          from google.oauth2 import service_account
-          from google.auth.transport.requests import AuthorizedSession
-          raw = os.environ.get('GCP_CREDENTIALS')
-          if not raw:
-              print('NO_CREDS'); sys.exit(2)
-          info = json.loads(raw)
-          creds = service_account.Credentials.from_service_account_info(
-              info, scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
-          sess = AuthorizedSession(creds)
-          sid = os.environ['SHEET_ID']
-          out = ['SA_EMAIL: ' + str(info.get('client_email')), 'SHEET_ID: ' + sid]
-          r = sess.get(f'https://sheets.googleapis.com/v4/spreadsheets/{sid}',
-              params={'fields':'properties.title,sheets.properties.title,sheets.properties.gridProperties'})
-          out.append('META_STATUS: ' + str(r.status_code))
-          if r.status_code != 200:
-              out.append('META_BODY: ' + r.text[:1000])
-          else:
-              body = r.json()
-              out.append('TITLE: ' + str(body.get('properties',{}).get('title')))
-              for s in body.get('sheets', []):
-                  p = s.get('properties', {})
-                  out.append('  TAB: ' + str(p.get('title')) + '  rows=' + str(p.get('gridProperties',{}).get('rowCount')) + ' cols=' + str(p.get('gridProperties',{}).get('columnCount')))
-              tabs = [s.get('properties',{}).get('title') for s in body.get('sheets', [])]
-              if tabs:
-                  t = tabs[0]
-                  r2 = sess.get(f'https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{t}!A1:Z20')
-                  out.append('VALUES_STATUS: ' + str(r2.status_code))
-                  if r2.status_code == 200:
-                      vals = r2.json().get('values', [])
-                      out.append('ROWS: ' + str(len(vals)))
-                      for i, row in enumerate(vals):
-                          out.append('  R' + str(i+1) + ': ' + ' | '.join(str(c) for c in row))
-                  else:
-                      out.append('VALUES_BODY: ' + r2.text[:1000])
-          text = chr(10).join(out)
-          print(text)
-          with open('sheet_read_result.txt', 'w') as fh:
-              fh.write(text)
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as s:
-              s.write('\n\n' + text + '\n\n')
-          PYEOF
+        run: python seo/read_sheet.py
       - name: Upload result artifact
         uses: actions/upload-artifact@v4
         with:
