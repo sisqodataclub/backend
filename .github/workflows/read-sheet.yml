@@ -1,4 +1,4 @@
-# trigger-test 2026-12-12
+# trigger-test 2026-12-12b
 name: Read Sheet (read-only test)
 on:
   workflow_dispatch:
@@ -37,7 +37,6 @@ jobs:
           sess = AuthorizedSession(creds)
           sid = os.environ['SHEET_ID']
           out = ['SA_EMAIL: ' + str(info.get('client_email')), 'SHEET_ID: ' + sid]
-          # 1) metadata: list tabs
           r = sess.get(f'https://sheets.googleapis.com/v4/spreadsheets/{sid}',
               params={'fields':'properties.title,sheets.properties.title,sheets.properties.gridProperties'})
           out.append('META_STATUS: ' + str(r.status_code))
@@ -49,7 +48,6 @@ jobs:
               for s in body.get('sheets', []):
                   p = s.get('properties', {})
                   out.append('  TAB: ' + str(p.get('title')) + '  rows=' + str(p.get('gridProperties',{}).get('rowCount')) + ' cols=' + str(p.get('gridProperties',{}).get('columnCount')))
-              # 2) read first tab's first 20 rows
               tabs = [s.get('properties',{}).get('title') for s in body.get('sheets', [])]
               if tabs:
                   t = tabs[0]
@@ -64,6 +62,14 @@ jobs:
                       out.append('VALUES_BODY: ' + r2.text[:1000])
           text = chr(10).join(out)
           print(text)
+          with open('sheet_read_result.txt', 'w') as fh:
+              fh.write(text)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as s:
               s.write('\n\n' + text + '\n\n')
           PYEOF
+      - name: Upload result artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheet-read-result
+          path: sheet_read_result.txt
+          if-no-files-found: warn
