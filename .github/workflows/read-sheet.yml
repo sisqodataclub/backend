@@ -1,4 +1,4 @@
-# trigger-test 2026-12-13b
+# trigger-test 2026-12-13c
 name: Read Google Sheet
 
 on:
@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - '.github/workflows/read-sheet.yml'
+
+permissions:
+  contents: write
 
 jobs:
   read-sheet:
@@ -27,3 +30,19 @@ jobs:
           name: sheet-read-result
           path: sheet_read_result.txt
           if-no-files-found: warn
+      - name: Commit result back to repo
+        if: always()
+        run: |
+          if [ ! -f sheet_read_result.txt ]; then
+            echo "sheet_read_result.txt not found — nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sheet_read_result.txt
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update sheet_read_result.txt [skip ci]"
+            git push
+          fi
