@@ -1,0 +1,34 @@
+SA_EMAIL: django-bq-client@noble-resolver-389220.iam.gserviceaccount.com
+SHEET_ID: 1VST_969TvgGP8xTETIsmcvdIy7ZzEH56Ivvg2hCcv8s
+META_STATUS: 200
+TITLE: BUSINESS PROCESS
+TAB: Deep Cleaning rows=1000 cols=26
+TAB: Social_media rows=1000 cols=26
+TAB: Content_Log" rows=1000 cols=26
+TAB:  raw_marketing_data  rows=1000 cols=26
+TAB: Sheet9 rows=1000 cols=25
+TAB: raw_sales_operations rows=1000 cols=26
+TAB:  config_economics rows=1000 cols=26
+TAB:  calc_profitability rows=1000 cols=26
+TAB:  autopilot_payout_waterfall rows=1000 cols=26
+VALUES_STATUS: 200
+ROW_COUNT: 19
+ROW 0: Target Segment | Digital (Internet) | Physical (Fliers) | Pitch Focus
+ROW 1: Private (Residential) | Local SEO, Facebook/Instagram | Targeted neighborhood mail drops | Health, time-saving, visual transformation
+ROW 2: Bars & Restaurants | LinkedIn, Direct B2B Email, Google Ads | In-person drop-offs to management | Health code compliance, equipment longevity
+ROW 3: 
+ROW 4: 
+ROW 5: 
+ROW 6: 
+ROW 7: 
+ROW 8: 
+ROW 9: 
+ROW 10: 
+ROW 11: 
+ROW 12: 
+ROW 13: SERVICE | Target Segment | CHANNEL | PITCH FOCUS | FOCUS AUDIENCE | TOTAL SPENT | BEGIN DATE | END DATE
+ROW 14: Deep Cleaning | Private (Residential) | Instagram Ads | Healthy environment, sanitization | Wealthy / High-income families | £50.00 | 15/06/2026 | 29/06/2026
+ROW 15: Deep Cleaning | Private (Residential) | Targeted Fliers | Visual transformation, time-saving | Post-renovation homeowners | £35.00 (Print) | 17/06/2026 | 17/07/2026
+ROW 16: Deep Cleaning | Private (Residential) | Local SEO (Google) | Event prep (new baby, hosting) | Expectant parents, busy professionals | £0.00 (Time) | 15/06/2026 | Ongoing
+ROW 17: Deep Cleaning | Bars & Restaurants | In-person Drop-offs | Health code compliance, passing inspection | General Managers, Head Chefs | £45.00 (Cards) | 01/07/2026 | 31/07/2026
+ROW 18: Deep Cleaning | Bars & Restaurants | LinkedIn / Email | Equipment longevity, reducing breakdowns | Hospitality Owners, Operations Managers | £0.00 (Time) | 01/07/2026 | Ongoing
