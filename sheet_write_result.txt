@@ -6,19 +6,16 @@ RANGE: A1
 META_STATUS: 200
 TITLE: BUSINESS PROCESS
 TABS: Deep Cleaning, Social_media, Content_Log",  raw_marketing_data , Sheet9, raw_sales_operations,  config_economics,  calc_profitability,  autopilot_payout_waterfall
-APPEND_STATUS: 200
-APPEND_BODY: {
-  "spreadsheetId": "1VST_969TvgGP8xTETIsmcvdIy7ZzEH56Ivvg2hCcv8s",
-  "tableRange": "Sheet9!A1:I1",
-  "updates": {
-    "spreadsheetId": "1VST_969TvgGP8xTETIsmcvdIy7ZzEH56Ivvg2hCcv8s",
-    "updatedRange": "Sheet9!A2:B2",
-    "updatedRows": 1,
-    "updatedColumns": 2,
-    "updatedCells": 2
-  }
+GET_VALUES_STATUS: 200
+GET_VALUES_BODY: {
+  "range": "Sheet9!A1",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "Task ID"
+    ]
+  ]
 }
 
-APPENDED_RANGE: Sheet9!A2:B2
-CLEAR_STATUS: 400
 WRITE_PERMISSION: YES
+NO_WRITES_PERFORMED
