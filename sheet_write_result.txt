@@ -1,0 +1,9 @@
+SA_EMAIL: django-bq-client@noble-resolver-389220.iam.gserviceaccount.com
+SHEET_ID: 1VST_969TvgGP8xTETIsmcvdIy7ZzEH56Ivvg2hCcv8s
+MODE: 
+TAB: Sheet9
+RANGE: A1
+META_STATUS: 200
+TITLE: BUSINESS PROCESS
+TABS: Deep Cleaning, Social_media, Content_Log",  raw_marketing_data , Sheet9, raw_sales_operations,  config_economics,  calc_profitability,  autopilot_payout_waterfall
+ERROR: unknown WRITE_MODE 
