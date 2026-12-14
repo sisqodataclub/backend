@@ -1,0 +1,74 @@
+name: Write Google Sheet
+
+on:
+  workflow_dispatch:
+    inputs:
+      tab:
+        description: 'Tab name'
+        required: true
+        default: 'Sheet9'
+      range:
+        description: 'A1 range (e.g. A1 or A1:Z1)'
+        required: false
+        default: 'A1'
+      mode:
+        description: 'APPEND or UPDATE'
+        required: true
+        default: 'APPEND'
+      values:
+        description: 'JSON array of rows, e.g. [["a","b"]]'
+        required: true
+        default: '[["test"]]'
+      check_only:
+        description: 'If true, only run permission CHECK'
+        required: false
+        default: 'false'
+  push:
+    paths:
+      - '.github/workflows/write-sheet.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  write-sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install google-auth google-auth-httplib2 google-api-python-client
+      - name: Run sheet writer
+        env:
+          GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
+          SHEET_TAB: ${{ github.event.inputs.tab }}
+          SHEET_RANGE: ${{ github.event.inputs.range }}
+          WRITE_MODE: ${{ github.event.inputs.mode }}
+          WRITE_VALUES: ${{ github.event.inputs.values }}
+          CHECK_ONLY: ${{ github.event.inputs.check_only }}
+        run: python seo/write_sheet.py
+      - name: Upload result artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheet-write-result
+          path: sheet_write_result.txt
+          if-no-files-found: warn
+      - name: Commit result back to repo
+        if: always()
+        run: |
+          if [ ! -f sheet_write_result.txt ]; then
+            echo "sheet_write_result.txt not found — nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sheet_write_result.txt
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update sheet_write_result.txt [skip ci]"
+            git push
+          fi
+# trigger 2026-12-14T16:40:00
