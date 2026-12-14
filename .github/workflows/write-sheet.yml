@@ -12,17 +12,13 @@ on:
         required: false
         default: 'A1'
       mode:
-        description: 'APPEND or UPDATE'
+        description: 'APPEND or UPDATE or CHECK'
         required: true
-        default: 'APPEND'
+        default: 'CHECK'
       values:
         description: 'JSON array of rows, e.g. [["a","b"]]'
-        required: true
-        default: '[["test"]]'
-      check_only:
-        description: 'If true, only run permission CHECK'
         required: false
-        default: 'false'
+        default: '[]'
   push:
     paths:
       - '.github/workflows/write-sheet.yml'
@@ -43,11 +39,11 @@ jobs:
       - name: Run sheet writer
         env:
           GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
-          SHEET_TAB: ${{ github.event.inputs.tab }}
-          SHEET_RANGE: ${{ github.event.inputs.range }}
-          WRITE_MODE: ${{ github.event.inputs.mode }}
-          WRITE_VALUES: ${{ github.event.inputs.values }}
-          CHECK_ONLY: ${{ github.event.inputs.check_only }}
+          SHEET_TAB: ${{ inputs.tab || 'Sheet9' }}
+          SHEET_RANGE: ${{ inputs.range || 'A1' }}
+          WRITE_MODE: ${{ inputs.mode || 'CHECK' }}
+          WRITE_VALUES: ${{ inputs.values || '[]' }}
+          CHECK_ONLY: ${{ inputs.check_only || 'false' }}
         run: python seo/write_sheet.py
       - name: Upload result artifact
         uses: actions/upload-artifact@v4
@@ -71,4 +67,4 @@ jobs:
             git commit -m "chore: update sheet_write_result.txt [skip ci]"
             git push
           fi
-# trigger 2026-12-14T16:40:00
+# trigger 2026-12-14T16:45:00
