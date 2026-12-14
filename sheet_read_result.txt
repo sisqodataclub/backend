@@ -6,7 +6,7 @@ TAB: Deep Cleaning rows=1000 cols=26
 TAB: Social_media rows=1000 cols=26
 TAB: Content_Log" rows=1000 cols=26
 TAB:  raw_marketing_data  rows=1000 cols=26
-TAB: Sheet9 rows=1000 cols=25
+TAB: Sheet9 rows=1002 cols=25
 TAB: raw_sales_operations rows=1000 cols=26
 TAB:  config_economics rows=1000 cols=26
 TAB:  calc_profitability rows=1000 cols=26
@@ -74,8 +74,9 @@ TAB_ROW 1: 2026-07-01 | Google Ads | £50.00 | 1000 | 50 | 10 | 3
 TAB_ROW 2: 2026-07-02 | Meta | £30.00 | 2000 | 40 | 8 | 2
 TAB_VALUES_END:  raw_marketing_data 
 TAB_VALUES_START: Sheet9
-TAB_ROW_COUNT: 1
+TAB_ROW_COUNT: 2
 TAB_ROW 0: Task ID | Date Created | Task Description | Assign To | Deadline | Days Open | Status | Feedback | Priority
+TAB_ROW 1: Aaliyah
 TAB_VALUES_END: Sheet9
 TAB_VALUES_START: raw_sales_operations
 TAB_ROW_COUNT: 3
