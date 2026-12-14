@@ -32,3 +32,82 @@ ROW 15: Deep Cleaning | Private (Residential) | Targeted Fliers | Visual transfo
 ROW 16: Deep Cleaning | Private (Residential) | Local SEO (Google) | Event prep (new baby, hosting) | Expectant parents, busy professionals | £0.00 (Time) | 15/06/2026 | Ongoing
 ROW 17: Deep Cleaning | Bars & Restaurants | In-person Drop-offs | Health code compliance, passing inspection | General Managers, Head Chefs | £45.00 (Cards) | 01/07/2026 | 31/07/2026
 ROW 18: Deep Cleaning | Bars & Restaurants | LinkedIn / Email | Equipment longevity, reducing breakdowns | Hospitality Owners, Operations Managers | £0.00 (Time) | 01/07/2026 | Ongoing
+TAB_VALUES_START: Deep Cleaning
+TAB_ROW_COUNT: 19
+TAB_ROW 0: Target Segment | Digital (Internet) | Physical (Fliers) | Pitch Focus
+TAB_ROW 1: Private (Residential) | Local SEO, Facebook/Instagram | Targeted neighborhood mail drops | Health, time-saving, visual transformation
+TAB_ROW 2: Bars & Restaurants | LinkedIn, Direct B2B Email, Google Ads | In-person drop-offs to management | Health code compliance, equipment longevity
+TAB_ROW 3: 
+TAB_ROW 4: 
+TAB_ROW 5: 
+TAB_ROW 6: 
+TAB_ROW 7: 
+TAB_ROW 8: 
+TAB_ROW 9: 
+TAB_ROW 10: 
+TAB_ROW 11: 
+TAB_ROW 12: 
+TAB_ROW 13: SERVICE | Target Segment | CHANNEL | PITCH FOCUS | FOCUS AUDIENCE | TOTAL SPENT | BEGIN DATE | END DATE
+TAB_ROW 14: Deep Cleaning | Private (Residential) | Instagram Ads | Healthy environment, sanitization | Wealthy / High-income families | £50.00 | 15/06/2026 | 29/06/2026
+TAB_ROW 15: Deep Cleaning | Private (Residential) | Targeted Fliers | Visual transformation, time-saving | Post-renovation homeowners | £35.00 (Print) | 17/06/2026 | 17/07/2026
+TAB_ROW 16: Deep Cleaning | Private (Residential) | Local SEO (Google) | Event prep (new baby, hosting) | Expectant parents, busy professionals | £0.00 (Time) | 15/06/2026 | Ongoing
+TAB_ROW 17: Deep Cleaning | Bars & Restaurants | In-person Drop-offs | Health code compliance, passing inspection | General Managers, Head Chefs | £45.00 (Cards) | 01/07/2026 | 31/07/2026
+TAB_ROW 18: Deep Cleaning | Bars & Restaurants | LinkedIn / Email | Equipment longevity, reducing breakdowns | Hospitality Owners, Operations Managers | £0.00 (Time) | 01/07/2026 | Ongoing
+TAB_VALUES_END: Deep Cleaning
+TAB_VALUES_START: Social_media
+TAB_ROW_COUNT: 5
+TAB_ROW 0: Post Type | Description
+TAB_ROW 1: The "Review Spotlight" (Trust Building) | Amplifies client satisfaction to establish baseline trust. We extract a 5-star rating—such as a flawless end of tenancy clean in Manchester—and construct a branded graphic around the quote to validate our reputation to prospective clients.
+TAB_ROW 2: Before & After Visuals (The Proof) | Provides irrefutable visual evidence of our service quality. We document the transformation of heavily soiled areas (like carpets or kitchen appliances) using unedited side-by-side imagery to demonstrate our deep cleaning capabilities.
+TAB_ROW 3: Service Spotlights (SEO Targeted) | Functions as a targeted structural pillar for local search visibility. We highlight a specific offering—such as regular domestic upkeep in Liverpool or commercial office cleaning—integrating specific keywords to capture high-intent local search traffic.
+TAB_ROW 4: Seasonal Offers & Promotions (Conversion) | Acts as the direct call-to-action mechanism to drive immediate bookings. We engineer timely incentives, such as a spring refresh discount, designed to accelerate the final decision for prospects actively evaluating our services.
+TAB_VALUES_END: Social_media
+TAB_VALUES_START: Content_Log"
+TAB_ROW_COUNT: 2
+TAB_ROW 0: Date | Post Type | Status | Caption | Asset Link | CTA Button | Destination URL | Platform
+TAB_ROW 1: 25/07 | Review Spotlight | Publishes |  |  | Book | https://www.ddeepcleaningservices.com/services/end-of-tenancy-cleaning | GBP
+TAB_VALUES_END: Content_Log"
+TAB_VALUES_START:  raw_marketing_data 
+TAB_ROW_COUNT: 3
+TAB_ROW 0: Date | Channel | Ad Spend | Impressions | Clicks | Leads (Umami) | New Customers
+TAB_ROW 1: 2026-07-01 | Google Ads | £50.00 | 1000 | 50 | 10 | 3
+TAB_ROW 2: 2026-07-02 | Meta | £30.00 | 2000 | 40 | 8 | 2
+TAB_VALUES_END:  raw_marketing_data 
+TAB_VALUES_START: Sheet9
+TAB_ROW_COUNT: 1
+TAB_ROW 0: Task ID | Date Created | Task Description | Assign To | Deadline | Days Open | Status | Feedback | Priority
+TAB_VALUES_END: Sheet9
+TAB_VALUES_START: raw_sales_operations
+TAB_ROW_COUNT: 3
+TAB_ROW 0: Date | Job ID | Service Type | Gross Revenue | Direct Labor | Direct Materials
+TAB_ROW 1: 2026-07-01 | JOB-1001 | Deep Cleaning | £250.00 | £100.00 | £20.00
+TAB_ROW 2: 2026-07-02 | JOB-1002 | End of Tenancy | £300.00 | £120.00 | £25.00
+TAB_VALUES_END: raw_sales_operations
+TAB_VALUES_START:  config_economics
+TAB_ROW_COUNT: 6
+TAB_ROW 0: Parameter | Value | Unit | Notes
+TAB_ROW 1: Payment Gateway Fee | 1.5 | % | Stripe base fee
+TAB_ROW 2: Payment Fixed Fee | 0.2 | £ | Stripe per-transaction fee
+TAB_ROW 3: Studio Revenue Share | 20 | % | Equity cut
+TAB_ROW 4: Retained Earnings Target | 15 | % | Cash flow buffer
+TAB_ROW 5: Fixed Monthly Overhead | 500 | £ | Software and insurance
+TAB_VALUES_END:  config_economics
+TAB_VALUES_START:  calc_profitability
+TAB_ROW_COUNT: 2
+TAB_ROW 0: Month | Total Revenue | Total Direct Costs | Total Ad Spend | Stripe Fees | Gross Margin | Contribution Margin
+TAB_ROW 1: July 2026 | £550.00 | £265.00 | £80.00 | £8.65 | £285.00 | £196.35
+TAB_VALUES_END:  calc_profitability
+TAB_VALUES_START:  autopilot_payout_waterfall
+TAB_ROW_COUNT: 11
+TAB_ROW 0: Metric | Amount (£) | % of Revenue
+TAB_ROW 1: Total Monthly Revenue | £550.00 | 100%
+TAB_ROW 2: Less: Cost of Sales | £265.00 | 48%
+TAB_ROW 3: Less: Marketing Spend | £80.00 | 14.50%
+TAB_ROW 4: Less: Fixed Overheads | £50.00 | 9%
+TAB_ROW 5: Less: Stripe Fees | £8.65 | 1.50%
+TAB_ROW 6: Net Operating Profit | £146.35 | 26.60%
+TAB_ROW 7: Less: Retained Earnings | £21.95 | 4%
+TAB_ROW 8: Distributable Cash | £124.40 | 22.60%
+TAB_ROW 9: Founder Payout (80%) | £99.52 | 18%
+TAB_ROW 10: Studio Payout (20%) | £24.88 | 4.50%
+TAB_VALUES_END:  autopilot_payout_waterfall
