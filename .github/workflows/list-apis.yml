@@ -24,22 +24,39 @@ jobs:
           GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
         run: |
           python - <<'PY'
-          import json, os
+          import json, os, traceback
           from google.oauth2 import service_account
           from googleapiclient.discovery import build
-          creds = service_account.Credentials.from_service_account_info(json.loads(os.environ['GCP_CREDENTIALS']))
-          svc = build('serviceusage', 'v1', credentials=creds)
-          project = 'projects/noble-resolver-389220'
-          apis = []
-          req = svc.services().list(parent=project, filter='state:ENABLED', pageSize=200)
-          while req is not None:
-            resp = req.execute()
-            apis.extend(resp.get('services', []))
-            req = svc.services().list_next(req, resp)
-          with open('enabled_apis.txt', 'w') as f:
-            for a in sorted(apis, key=lambda x: x.get('config', {}).get('name', '')):
-              f.write(a.get('config', {}).get('name', a.get('name')) + '\n')
-          print('total', len(apis))
+          from googleapiclient.errors import HttpError
+
+          out = 'enabled_apis.txt'
+          try:
+            creds = service_account.Credentials.from_service_account_info(json.loads(os.environ['GCP_CREDENTIALS']))
+            svc = build('serviceusage', 'v1', credentials=creds)
+            project = 'projects/noble-resolver-389220'
+            apis = []
+            req = svc.services().list(parent=project, filter='state:ENABLED', pageSize=200)
+            while req is not None:
+              resp = req.execute()
+              apis.extend(resp.get('services', []))
+              req = svc.services().list_next(req, resp)
+            with open(out, 'w') as f:
+              for a in sorted(apis, key=lambda x: x.get('config', {}).get('name', '')):
+                f.write(a.get('config', {}).get('name', a.get('name')) + '\n')
+            print('total', len(apis))
+          except Exception as e:
+            lines = ['ERROR: ' + type(e).__name__ + ': ' + str(e)]
+            if isinstance(e, HttpError):
+              lines.append('HTTP_STATUS: ' + str(getattr(e.resp, 'status', 'unknown')))
+              try:
+                lines.append('HTTP_BODY: ' + e.content.decode('utf-8', 'replace'))
+              except Exception:
+                pass
+            lines.append('TRACEBACK:')
+            lines.append(traceback.format_exc())
+            with open(out, 'w') as f:
+              f.write('\n'.join(lines) + '\n')
+            print('\n'.join(lines))
           PY
       - name: Commit result
         if: always()
