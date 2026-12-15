@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
       - name: Install deps
         run: pip install google-auth google-auth-httplib2 google-api-python-client
-      - name: List enabled APIs
+      - name: List enabled APIs (with fallbacks)
         env:
           GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
         run: |
@@ -30,30 +30,11 @@ jobs:
           from googleapiclient.errors import HttpError
 
           project = 'projects/noble-resolver-389220'
+          project_id = 'noble-resolver-389220'
           out_path = 'enabled_apis.txt'
 
-          def write_text(text):
-              with open(out_path, 'w') as f:
-                  f.write(text)
-
-          try:
-              creds = service_account.Credentials.from_service_account_info(
-                  json.loads(os.environ['GCP_CREDENTIALS'])
-              )
-              svc = build('serviceusage', 'v1', credentials=creds)
-              apis = []
-              req = svc.services().list(parent=project, filter='state:ENABLED', pageSize=200)
-              while req is not None:
-                  resp = req.execute()
-                  apis.extend(resp.get('services', []))
-                  req = svc.services().list_next(req, resp)
-              lines = []
-              for a in sorted(apis, key=lambda x: x.get('config', {}).get('name', '')):
-                  lines.append(a.get('config', {}).get('name', a.get('name')))
-              write_text('\n'.join(lines) + ('\n' if lines else ''))
-              print('total', len(apis))
-          except Exception as e:
-              parts = ['ERROR listing enabled APIs for %s' % project]
+          def err_block(title, e):
+              parts = [title]
               parts.append('Exception: %s: %s' % (type(e).__name__, e))
               if isinstance(e, HttpError):
                   parts.append('HTTP status: %s' % getattr(e, 'status_code', 'unknown'))
@@ -61,10 +42,87 @@ jobs:
                       parts.append('HTTP body: %s' % e.content.decode('utf-8', 'replace'))
                   except Exception:
                       pass
-              parts.append('Traceback:')
-              parts.append(traceback.format_exc())
-              write_text('\n'.join(parts) + '\n')
-              print('wrote error to', out_path)
+              return '\n'.join(parts)
+
+          lines = []
+          creds = service_account.Credentials.from_service_account_info(
+              json.loads(os.environ['GCP_CREDENTIALS'])
+          )
+
+          # Primary: Service Usage services.list
+          lines.append('=== PRIMARY: serviceusage.services.list (state:ENABLED) ===')
+          try:
+              svc = build('serviceusage', 'v1', credentials=creds)
+              apis = []
+              req = svc.services().list(parent=project, filter='state:ENABLED', pageSize=200)
+              while req is not None:
+                  resp = req.execute()
+                  apis.extend(resp.get('services', []))
+                  req = svc.services().list_next(req, resp)
+              for a in sorted(apis, key=lambda x: x.get('config', {}).get('name', '')):
+                  lines.append(a.get('config', {}).get('name', a.get('name')))
+              lines.append('total: %d' % len(apis))
+          except Exception as e:
+              lines.append(err_block('ERROR listing enabled APIs for %s' % project, e))
+
+          # Fallback A: Cloud Resource Manager testIamPermissions on project
+          lines.append('')
+          lines.append('=== FALLBACK A: cloudresourcemanager.projects.testIamPermissions ===')
+          perms = [
+              'serviceusage.services.list',
+              'serviceusage.services.get',
+              'resourcemanager.projects.get',
+              'resourcemanager.projects.getIamPolicy',
+              'iam.serviceAccounts.get',
+              'iam.serviceAccounts.list',
+              'iam.roles.list',
+              'iam.roles.get',
+              'cloudresourcemanager.projects.list',
+          ]
+          try:
+              crm = build('cloudresourcemanager', 'v1', credentials=creds)
+              resp = crm.projects().testIamPermissions(
+                  resource=project_id, body={'permissions': perms}
+              ).execute()
+              allowed = resp.get('permissions', [])
+              lines.append('allowed permissions: %s' % json.dumps(allowed))
+              lines.append('denied permissions: %s' % json.dumps([p for p in perms if p not in allowed]))
+          except Exception as e:
+              lines.append(err_block('ERROR testIamPermissions on %s' % project_id, e))
+
+          # Fallback B: IAM roles list (what roles the credential can see)
+          lines.append('')
+          lines.append('=== FALLBACK B: iam.roles.list ===')
+          try:
+              iam = build('iam', 'v1', credentials=creds)
+              roles = []
+              req = iam.roles().list(pageSize=200)
+              while req is not None:
+                  resp = req.execute()
+                  roles.extend(resp.get('roles', []))
+                  req = iam.roles().list_next(req, resp)
+              lines.append('total roles visible: %d' % len(roles))
+              for r in roles[:50]:
+                  lines.append(r.get('name', ''))
+          except Exception as e:
+              lines.append(err_block('ERROR iam.roles.list', e))
+
+          # Fallback C: Service Usage services.list without filter (all states)
+          lines.append('')
+          lines.append('=== FALLBACK C: serviceusage.services.list (no filter) ===')
+          try:
+              svc = build('serviceusage', 'v1', credentials=creds)
+              resp = svc.services().list(parent=project, pageSize=200).execute()
+              svcs = resp.get('services', [])
+              lines.append('total: %d' % len(svcs))
+              for a in svcs:
+                  lines.append('%s [%s]' % (a.get('config', {}).get('name', a.get('name')), a.get('state', '')))
+          except Exception as e:
+              lines.append(err_block('ERROR serviceusage.services.list (no filter)', e))
+
+          with open(out_path, 'w') as f:
+              f.write('\n'.join(lines) + '\n')
+          print('wrote', out_path)
           PY
       - name: Commit result
         if: always()
