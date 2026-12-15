@@ -1,12 +1,12 @@
 === PRIMARY: serviceusage.services.list (state:ENABLED) ===
 ERROR listing enabled APIs for projects/noble-resolver-389220
 Exception: HttpError: <HttpError 403 when requesting https://serviceusage.googleapis.com/v1/projects/noble-resolver-389220/services?filter=state%3AENABLED&pageSize=200&alt=json returned "Permission denied to list services for consumer container [projects/noble-resolver-389220]
-Help Token: AfXCFJaxc5hk2HoYnhHBeSlXg5ng-oGlC2IZra5QJEKwnLEkzzuQW_a5VsJ24WZLSNPAsyJ4q7o36o_Yi7f9-o2SmQfp1fqxVAyRVD8ZUAAxSGSe". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
+Help Token: AaVM3aOPgBQrmHR7VzEmhIW6eAfhdG3zmvYUxTr7yJq4rFbHHT76_v_oBkqpbmOgUAWhdhQHTQHY3n6Z6NF45S0sVQi5Z_GI6jOjPImc3XkIr8ol". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
 HTTP status: 403
 HTTP body: {
   "error": {
     "code": 403,
-    "message": "Permission denied to list services for consumer container [projects/noble-resolver-389220]\nHelp Token: AfXCFJaxc5hk2HoYnhHBeSlXg5ng-oGlC2IZra5QJEKwnLEkzzuQW_a5VsJ24WZLSNPAsyJ4q7o36o_Yi7f9-o2SmQfp1fqxVAyRVD8ZUAAxSGSe",
+    "message": "Permission denied to list services for consumer container [projects/noble-resolver-389220]\nHelp Token: AaVM3aOPgBQrmHR7VzEmhIW6eAfhdG3zmvYUxTr7yJq4rFbHHT76_v_oBkqpbmOgUAWhdhQHTQHY3n6Z6NF45S0sVQi5Z_GI6jOjPImc3XkIr8ol",
     "status": "PERMISSION_DENIED",
     "details": [
       {
@@ -14,7 +14,7 @@ HTTP body: {
         "violations": [
           {
             "type": "googleapis.com",
-            "subject": "?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D"
+            "subject": "?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D"
           }
         ]
       },
@@ -25,113 +25,158 @@ HTTP body: {
         "metadata": {
           "service": "cloudresourcemanager.googleapis.com",
           "permission": "serviceusage.services.list",
-          "error_info_id": "CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==",
-          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYS1mMTc1LTc1ZGUtODEzNS0zZDA1NzlkNjAxNjcSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D"
+          "error_info_id": "CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==",
+          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D"
         }
       }
     ]
   }
 }
 
+Traceback:
+Traceback (most recent call last):
+  File "<stdin>", line 37, in <module>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 403 when requesting https://serviceusage.googleapis.com/v1/projects/noble-resolver-389220/services?filter=state%3AENABLED&pageSize=200&alt=json returned "Permission denied to list services for consumer container [projects/noble-resolver-389220]
+Help Token: AaVM3aOPgBQrmHR7VzEmhIW6eAfhdG3zmvYUxTr7yJq4rFbHHT76_v_oBkqpbmOgUAWhdhQHTQHY3n6Z6NF45S0sVQi5Z_GI6jOjPImc3XkIr8ol". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03MTZlLTc3ODEtYjNjNy03YjI1YjliODcxN2ESHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
 
-=== FALLBACK A: cloudresourcemanager.projects.testIamPermissions ===
-ERROR testIamPermissions on noble-resolver-389220
-Exception: HttpError: <HttpError 400 when requesting https://cloudresourcemanager.googleapis.com/v1/projects/noble-resolver-389220:testIamPermissions?alt=json returned "Permission cloudresourcemanager.projects.list is not valid for this resource.". Details: "Permission cloudresourcemanager.projects.list is not valid for this resource.">
+
+=== FALLBACK A: cloudresourcemanager testIamPermissions on project ===
+ERROR testIamPermissions on projects/noble-resolver-389220
+Exception: HttpError: <HttpError 400 when requesting https://cloudresourcemanager.googleapis.com/v1/projects/noble-resolver-389220:testIamPermissions?alt=json returned "The permission sheets.spreadsheets.values.append is invalid.". Details: "The permission sheets.spreadsheets.values.append is invalid.">
 HTTP status: 400
 HTTP body: {
   "error": {
     "code": 400,
-    "message": "Permission cloudresourcemanager.projects.list is not valid for this resource.",
+    "message": "The permission sheets.spreadsheets.values.append is invalid.",
     "status": "INVALID_ARGUMENT"
   }
 }
 
+Traceback:
+Traceback (most recent call last):
+  File "<stdin>", line 69, in <module>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 400 when requesting https://cloudresourcemanager.googleapis.com/v1/projects/noble-resolver-389220:testIamPermissions?alt=json returned "The permission sheets.spreadsheets.values.append is invalid.". Details: "The permission sheets.spreadsheets.values.append is invalid.">
 
-=== FALLBACK B: iam.roles.list ===
-total roles visible: 2447
-roles/accessapproval.admin
-roles/accessapproval.approver
-roles/accessapproval.configEditor
-roles/accessapproval.editor
-roles/accessapproval.invalidator
-roles/accessapproval.viewer
-roles/accesscontextmanager.admin
-roles/accesscontextmanager.editor
-roles/accesscontextmanager.gcpAccessAdmin
-roles/accesscontextmanager.gcpAccessReader
-roles/accesscontextmanager.policyAdmin
-roles/accesscontextmanager.policyEditor
-roles/accesscontextmanager.policyReader
-roles/accesscontextmanager.viewer
-roles/accesscontextmanager.vpcScTroubleshooterViewer
-roles/actions.Admin
-roles/actions.Viewer
-roles/admin
-roles/advisorynotifications.admin
-roles/advisorynotifications.viewer
-roles/agentgateway.serviceAgent
-roles/agentidentity.admin
-roles/agentidentity.editor
-roles/agentidentity.user
-roles/agentidentity.viewer
-roles/agentregistry.admin
-roles/agentregistry.editor
-roles/agentregistry.user
-roles/agentregistry.viewer
-roles/aiedgeportal.serviceAgent
-roles/aiplatform.admin
-roles/aiplatform.agentSandboxServiceAgent
-roles/aiplatform.agentsAdmin
-roles/aiplatform.agentsCreator
-roles/aiplatform.agentsUser
-roles/aiplatform.agentsViewer
-roles/aiplatform.batchPredictionServiceAgent
-roles/aiplatform.colabEnterpriseAdmin
-roles/aiplatform.colabEnterpriseUser
-roles/aiplatform.colabServiceAgent
-roles/aiplatform.customCodeServiceAgent
-roles/aiplatform.editor
-roles/aiplatform.entityTypeOwner
-roles/aiplatform.expressAdmin
-roles/aiplatform.expressUser
-roles/aiplatform.extensionCustomCodeServiceAgent
-roles/aiplatform.extensionServiceAgent
-roles/aiplatform.featurestoreAdmin
-roles/aiplatform.featurestoreDataViewer
-roles/aiplatform.featurestoreDataWriter
 
-=== FALLBACK C: serviceusage.services.list (no filter) ===
-ERROR serviceusage.services.list (no filter)
-Exception: HttpError: <HttpError 403 when requesting https://serviceusage.googleapis.com/v1/projects/noble-resolver-389220/services?pageSize=200&alt=json returned "Permission denied to list services for consumer container [projects/noble-resolver-389220]
-Help Token: AfXCFJaEEBOQm68LWwV6hZpWx_gvsssQkce9Yn7dRjc_5r_RpQ44fGqUND7bwka_5QHmPhguL6KRG8CFvdNtBH-WAQUuN7ZBOp6oHO9ZIwJWVG_2". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
+=== FALLBACK B: resourcemanager projects.getIamPolicy ===
+ERROR getIamPolicy on projects/noble-resolver-389220
+Exception: HttpError: <HttpError 403 when requesting https://cloudresourcemanager.googleapis.com/v1/projects/noble-resolver-389220:getIamPolicy?alt=json returned "The caller does not have permission". Details: "The caller does not have permission">
 HTTP status: 403
 HTTP body: {
   "error": {
     "code": 403,
-    "message": "Permission denied to list services for consumer container [projects/noble-resolver-389220]\nHelp Token: AfXCFJaEEBOQm68LWwV6hZpWx_gvsssQkce9Yn7dRjc_5r_RpQ44fGqUND7bwka_5QHmPhguL6KRG8CFvdNtBH-WAQUuN7ZBOp6oHO9ZIwJWVG_2",
+    "message": "The caller does not have permission",
+    "status": "PERMISSION_DENIED"
+  }
+}
+
+Traceback:
+Traceback (most recent call last):
+  File "<stdin>", line 86, in <module>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 403 when requesting https://cloudresourcemanager.googleapis.com/v1/projects/noble-resolver-389220:getIamPolicy?alt=json returned "The caller does not have permission". Details: "The caller does not have permission">
+
+
+=== FALLBACK C: iam serviceAccounts.getIamPolicy ===
+service account: django-bq-client@noble-resolver-389220.iam.gserviceaccount.com
+ERROR serviceAccounts.getIamPolicy
+Exception: HttpError: <HttpError 403 when requesting https://iam.googleapis.com/v1/projects/noble-resolver-389220/serviceAccounts/django-bq-client@noble-resolver-389220.iam.gserviceaccount.com?alt=json returned "Permission 'iam.serviceAccounts.get' denied on resource '//iam.googleapis.com/projects/-/serviceAccounts/116904636687498304559' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D .". Details: "[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'iam.googleapis.com', 'metadata': {'permission': 'iam.serviceAccounts.get', 'resource': 'projects/-/serviceAccounts/116904636687498304559', 'error_info_id': 'CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D'}}]">
+HTTP status: 403
+HTTP body: {
+  "error": {
+    "code": 403,
+    "message": "Permission 'iam.serviceAccounts.get' denied on resource '//iam.googleapis.com/projects/-/serviceAccounts/116904636687498304559' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D .",
     "status": "PERMISSION_DENIED",
     "details": [
       {
-        "@type": "type.googleapis.com/google.rpc.PreconditionFailure",
-        "violations": [
-          {
-            "type": "googleapis.com",
-            "subject": "?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D"
-          }
-        ]
-      },
-      {
         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-        "reason": "AUTH_PERMISSION_DENIED",
-        "domain": "serviceusage.googleapis.com",
+        "reason": "IAM_PERMISSION_DENIED",
+        "domain": "iam.googleapis.com",
         "metadata": {
-          "service": "cloudresourcemanager.googleapis.com",
-          "permission": "serviceusage.services.list",
-          "error_info_id": "CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==",
-          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYi0xNTY1LTc2MGItYmI1Zi02Nzk2ZWMyMGExNDMSHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D"
+          "permission": "iam.serviceAccounts.get",
+          "resource": "projects/-/serviceAccounts/116904636687498304559",
+          "error_info_id": "CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ==",
+          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D"
         }
       }
     ]
   }
 }
 
+Traceback:
+Traceback (most recent call last):
+  File "<stdin>", line 106, in <module>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 403 when requesting https://iam.googleapis.com/v1/projects/noble-resolver-389220/serviceAccounts/django-bq-client@noble-resolver-389220.iam.gserviceaccount.com?alt=json returned "Permission 'iam.serviceAccounts.get' denied on resource '//iam.googleapis.com/projects/-/serviceAccounts/116904636687498304559' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D .". Details: "[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'iam.googleapis.com', 'metadata': {'permission': 'iam.serviceAccounts.get', 'resource': 'projects/-/serviceAccounts/116904636687498304559', 'error_info_id': 'CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkYy03NDhlLTc2MTgtODU2Mi00NzJiNDk1NjRkOTgSMHByb2plY3RzLy0vc2VydmljZUFjY291bnRzLzExNjkwNDYzNjY4NzQ5ODMwNDU1OQ%3D%3D'}}]">
+
+
+=== FALLBACK D: iam roles.list (first 50) ===
+roles visible: 50
+  roles/accessapproval.admin
+  roles/accessapproval.approver
+  roles/accessapproval.configEditor
+  roles/accessapproval.editor
+  roles/accessapproval.invalidator
+  roles/accessapproval.viewer
+  roles/accesscontextmanager.admin
+  roles/accesscontextmanager.editor
+  roles/accesscontextmanager.gcpAccessAdmin
+  roles/accesscontextmanager.gcpAccessReader
+  roles/accesscontextmanager.policyAdmin
+  roles/accesscontextmanager.policyEditor
+  roles/accesscontextmanager.policyReader
+  roles/accesscontextmanager.viewer
+  roles/accesscontextmanager.vpcScTroubleshooterViewer
+  roles/actions.Admin
+  roles/actions.Viewer
+  roles/admin
+  roles/advisorynotifications.admin
+  roles/advisorynotifications.viewer
+  roles/agentgateway.serviceAgent
+  roles/agentidentity.admin
+  roles/agentidentity.editor
+  roles/agentidentity.user
+  roles/agentidentity.viewer
+  roles/agentregistry.admin
+  roles/agentregistry.editor
+  roles/agentregistry.user
+  roles/agentregistry.viewer
+  roles/aiedgeportal.serviceAgent
+  roles/aiplatform.admin
+  roles/aiplatform.agentSandboxServiceAgent
+  roles/aiplatform.agentsAdmin
+  roles/aiplatform.agentsCreator
+  roles/aiplatform.agentsUser
+  roles/aiplatform.agentsViewer
+  roles/aiplatform.batchPredictionServiceAgent
+  roles/aiplatform.colabEnterpriseAdmin
+  roles/aiplatform.colabEnterpriseUser
+  roles/aiplatform.colabServiceAgent
+  roles/aiplatform.customCodeServiceAgent
+  roles/aiplatform.editor
+  roles/aiplatform.entityTypeOwner
+  roles/aiplatform.expressAdmin
+  roles/aiplatform.expressUser
+  roles/aiplatform.extensionCustomCodeServiceAgent
+  roles/aiplatform.extensionServiceAgent
+  roles/aiplatform.featurestoreAdmin
+  roles/aiplatform.featurestoreDataViewer
+  roles/aiplatform.featurestoreDataWriter
