@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
       - name: Install deps
         run: pip install google-auth google-auth-httplib2 google-api-python-client
-      - name: List enabled APIs (with fallbacks)
+      - name: List enabled APIs + fallbacks
         env:
           GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
         run: |
@@ -29,28 +29,32 @@ jobs:
           from googleapiclient.discovery import build
           from googleapiclient.errors import HttpError
 
-          project = 'projects/noble-resolver-389220'
           project_id = 'noble-resolver-389220'
+          project = 'projects/' + project_id
           out_path = 'enabled_apis.txt'
+          out = []
+
+          def log(s=''):
+              out.append(s)
 
           def err_block(title, e):
-              parts = [title]
-              parts.append('Exception: %s: %s' % (type(e).__name__, e))
+              log('ERROR ' + title)
+              log('Exception: %s: %s' % (type(e).__name__, e))
               if isinstance(e, HttpError):
-                  parts.append('HTTP status: %s' % getattr(e, 'status_code', 'unknown'))
+                  log('HTTP status: %s' % getattr(e, 'status_code', 'unknown'))
                   try:
-                      parts.append('HTTP body: %s' % e.content.decode('utf-8', 'replace'))
+                      log('HTTP body: %s' % e.content.decode('utf-8', 'replace'))
                   except Exception:
                       pass
-              return '\n'.join(parts)
+              log('Traceback:')
+              log(traceback.format_exc())
 
-          lines = []
           creds = service_account.Credentials.from_service_account_info(
               json.loads(os.environ['GCP_CREDENTIALS'])
           )
 
-          # Primary: Service Usage services.list
-          lines.append('=== PRIMARY: serviceusage.services.list (state:ENABLED) ===')
+          # ---- Primary: Service Usage services.list ----
+          log('=== PRIMARY: serviceusage.services.list (state:ENABLED) ===')
           try:
               svc = build('serviceusage', 'v1', credentials=creds)
               apis = []
@@ -60,24 +64,29 @@ jobs:
                   apis.extend(resp.get('services', []))
                   req = svc.services().list_next(req, resp)
               for a in sorted(apis, key=lambda x: x.get('config', {}).get('name', '')):
-                  lines.append(a.get('config', {}).get('name', a.get('name')))
-              lines.append('total: %d' % len(apis))
+                  log(a.get('config', {}).get('name', a.get('name')))
+              log('total %d' % len(apis))
           except Exception as e:
-              lines.append(err_block('ERROR listing enabled APIs for %s' % project, e))
+              err_block('listing enabled APIs for ' + project, e)
 
-          # Fallback A: Cloud Resource Manager testIamPermissions on project
-          lines.append('')
-          lines.append('=== FALLBACK A: cloudresourcemanager.projects.testIamPermissions ===')
+          # ---- Fallback A: testIamPermissions on project ----
+          log('')
+          log('=== FALLBACK A: cloudresourcemanager testIamPermissions on project ===')
           perms = [
               'serviceusage.services.list',
               'serviceusage.services.get',
               'resourcemanager.projects.get',
               'resourcemanager.projects.getIamPolicy',
+              'resourcemanager.projects.setIamPolicy',
               'iam.serviceAccounts.get',
+              'iam.serviceAccounts.getIamPolicy',
               'iam.serviceAccounts.list',
               'iam.roles.list',
               'iam.roles.get',
-              'cloudresourcemanager.projects.list',
+              'bigquery.datasets.get',
+              'bigquery.jobs.create',
+              'sheets.spreadsheets.values.append',
+              'secretmanager.versions.access',
           ]
           try:
               crm = build('cloudresourcemanager', 'v1', credentials=creds)
@@ -85,43 +94,68 @@ jobs:
                   resource=project_id, body={'permissions': perms}
               ).execute()
               allowed = resp.get('permissions', [])
-              lines.append('allowed permissions: %s' % json.dumps(allowed))
-              lines.append('denied permissions: %s' % json.dumps([p for p in perms if p not in allowed]))
+              log('allowed permissions (%d of %d):' % (len(allowed), len(perms)))
+              for p in sorted(allowed):
+                  log('  ALLOWED: ' + p)
+              denied = [p for p in perms if p not in allowed]
+              log('denied permissions (%d):' % len(denied))
+              for p in sorted(denied):
+                  log('  DENIED: ' + p)
           except Exception as e:
-              lines.append(err_block('ERROR testIamPermissions on %s' % project_id, e))
+              err_block('testIamPermissions on ' + project, e)
 
-          # Fallback B: IAM roles list (what roles the credential can see)
-          lines.append('')
-          lines.append('=== FALLBACK B: iam.roles.list ===')
+          # ---- Fallback B: project IAM policy (roles bound to the SA) ----
+          log('')
+          log('=== FALLBACK B: resourcemanager projects.getIamPolicy ===')
+          try:
+              crm = build('cloudresourcemanager', 'v1', credentials=creds)
+              policy = crm.projects().getIamPolicy(resource=project_id, body={}).execute()
+              bindings = policy.get('bindings', [])
+              if not bindings:
+                  log('no bindings returned')
+              for b in bindings:
+                  log('role: %s' % b.get('role'))
+                  for m in b.get('members', []):
+                      log('    ' + m)
+          except Exception as e:
+              err_block('getIamPolicy on ' + project, e)
+
+          # ---- Fallback C: service account IAM policy (roles on SA) ----
+          log('')
+          log('=== FALLBACK C: iam serviceAccounts.getIamPolicy ===')
+          try:
+              sa_email = creds.service_account_email
+              log('service account: %s' % sa_email)
+              iam = build('iam', 'v1', credentials=creds)
+              sa = iam.projects().serviceAccounts().get(
+                  name='projects/%s/serviceAccounts/%s' % (project_id, sa_email)
+              ).execute()
+              log('sa name: %s' % sa.get('name'))
+              pol = iam.projects().serviceAccounts().getIamPolicy(
+                  resource='projects/%s/serviceAccounts/%s' % (project_id, sa_email), body={}
+              ).execute()
+              for b in pol.get('bindings', []):
+                  log('role: %s' % b.get('role'))
+                  for m in b.get('members', []):
+                      log('    ' + m)
+          except Exception as e:
+              err_block('serviceAccounts.getIamPolicy', e)
+
+          # ---- Fallback D: iam roles list (visible roles) ----
+          log('')
+          log('=== FALLBACK D: iam roles.list (first 50) ===')
           try:
               iam = build('iam', 'v1', credentials=creds)
-              roles = []
-              req = iam.roles().list(pageSize=200)
-              while req is not None:
-                  resp = req.execute()
-                  roles.extend(resp.get('roles', []))
-                  req = iam.roles().list_next(req, resp)
-              lines.append('total roles visible: %d' % len(roles))
-              for r in roles[:50]:
-                  lines.append(r.get('name', ''))
+              resp = iam.roles().list(pageSize=50).execute()
+              roles = resp.get('roles', [])
+              log('roles visible: %d' % len(roles))
+              for r in roles:
+                  log('  ' + r.get('name', ''))
           except Exception as e:
-              lines.append(err_block('ERROR iam.roles.list', e))
-
-          # Fallback C: Service Usage services.list without filter (all states)
-          lines.append('')
-          lines.append('=== FALLBACK C: serviceusage.services.list (no filter) ===')
-          try:
-              svc = build('serviceusage', 'v1', credentials=creds)
-              resp = svc.services().list(parent=project, pageSize=200).execute()
-              svcs = resp.get('services', [])
-              lines.append('total: %d' % len(svcs))
-              for a in svcs:
-                  lines.append('%s [%s]' % (a.get('config', {}).get('name', a.get('name')), a.get('state', '')))
-          except Exception as e:
-              lines.append(err_block('ERROR serviceusage.services.list (no filter)', e))
+              err_block('iam roles.list', e)
 
           with open(out_path, 'w') as f:
-              f.write('\n'.join(lines) + '\n')
+              f.write('\n'.join(out) + '\n')
           print('wrote', out_path)
           PY
       - name: Commit result
