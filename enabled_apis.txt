@@ -1,0 +1,45 @@
+ERROR listing enabled APIs for projects/noble-resolver-389220
+Exception: HttpError: <HttpError 403 when requesting https://serviceusage.googleapis.com/v1/projects/noble-resolver-389220/services?filter=state%3AENABLED&pageSize=200&alt=json returned "Permission denied to list services for consumer container [projects/noble-resolver-389220]
+Help Token: AfXCFJa6Juanlwad89dnFYyuI3gvX6szuz3MZ5hBCaS48k4ZkLHdv6kdNYni12D_nFBMo3uzmm3xKdB7L8fSDQwUsXP93om5W9DPAd9x0aiPD-V8". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
+HTTP status: 403
+HTTP body: {
+  "error": {
+    "code": 403,
+    "message": "Permission denied to list services for consumer container [projects/noble-resolver-389220]\nHelp Token: AfXCFJa6Juanlwad89dnFYyuI3gvX6szuz3MZ5hBCaS48k4ZkLHdv6kdNYni12D_nFBMo3uzmm3xKdB7L8fSDQwUsXP93om5W9DPAd9x0aiPD-V8",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.PreconditionFailure",
+        "violations": [
+          {
+            "type": "googleapis.com",
+            "subject": "?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "AUTH_PERMISSION_DENIED",
+        "domain": "serviceusage.googleapis.com",
+        "metadata": {
+          "service": "cloudresourcemanager.googleapis.com",
+          "permission": "serviceusage.services.list",
+          "error_info_id": "CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==",
+          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D"
+        }
+      }
+    ]
+  }
+}
+
+Traceback:
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 403 when requesting https://serviceusage.googleapis.com/v1/projects/noble-resolver-389220/services?filter=state%3AENABLED&pageSize=200&alt=json returned "Permission denied to list services for consumer container [projects/noble-resolver-389220]
+Help Token: AfXCFJa6Juanlwad89dnFYyuI3gvX6szuz3MZ5hBCaS48k4ZkLHdv6kdNYni12D_nFBMo3uzmm3xKdB7L8fSDQwUsXP93om5W9DPAd9x0aiPD-V8". Details: "[{'@type': 'type.googleapis.com/google.rpc.PreconditionFailure', 'violations': [{'type': 'googleapis.com', 'subject': '?error_code=110002&service=cloudresourcemanager.googleapis.com&permission=serviceusage.services.list&error_info_id=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D&troubleshooter_url=https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId%3DCiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%253D%253D'}]}, {'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'AUTH_PERMISSION_DENIED', 'domain': 'serviceusage.googleapis.com', 'metadata': {'service': 'cloudresourcemanager.googleapis.com', 'permission': 'serviceusage.services.list', 'error_info_id': 'CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA==', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNzhkNi02ZDU0LTczNWMtYmI3My1mNDM3ZDYwNzBjZGISHnByb2plY3RzL25vYmxlLXJlc29sdmVyLTM4OTIyMA%3D%3D'}}]">
+
